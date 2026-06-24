@@ -79,13 +79,18 @@ class Moderation(commands.Cog):
     @app_commands.default_permissions(administrator=True)
     @commands.has_permissions(administrator=True)
     @commands.guild_only()
-    async def purge(self, ctx: commands.Context, amount: int) -> None:
+    async def purge(self, ctx: commands.Context, amount: int = None) -> None:
         await ctx.defer()
-        if amount < 1 or amount > 100:
-            await ctx.send(embed=create_embed("Invalid Amount", "Please specify an amount between 1 and 100.", color=0xFF0055, bot_user=self.bot.user))
+        if amount is not None and amount < 1:
+            await ctx.send(embed=create_embed("Invalid Amount", "Please specify an amount greater than 0.", color=0xFF0055, bot_user=self.bot.user))
             return
-        deleted = await ctx.channel.purge(limit=amount + 1)
-        await ctx.send(embed=create_embed("Messages Purged", f"Deleted `{len(deleted)-1}` messages successfully.", color=0x00FFCC, bot_user=self.bot.user), delete_after=5)
+            
+        limit = amount + 1 if amount is not None else None
+        deleted = await ctx.channel.purge(limit=limit)
+        
+        # When using prefix commands, the command message itself is deleted. 
+        # For an accurate count, we roughly display len(deleted).
+        await ctx.send(embed=create_embed("Messages Purged", f"Deleted `{len(deleted)}` messages successfully.", color=0x00FFCC, bot_user=self.bot.user), delete_after=5)
 
     @commands.hybrid_command(name="lock", description="Lock the current channel.")
     @app_commands.default_permissions(administrator=True)
