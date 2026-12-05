@@ -18,8 +18,8 @@ A highly aesthetic, professional Discord bot offering mass-renaming, robust dire
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/premium-discord-bot.git
-   cd premium-discord-bot
+   git clone https://github.com/IlyasAboubakr/armor.git
+   cd armor
    ```
 
 2. **Install dependencies:**
